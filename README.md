@@ -50,6 +50,10 @@ The PgDog deployment contains the following components:
 | Service account, Cluster role, Cluster role bindings | Service account with RBAC to access select Kube APIs. See [RBAC](#rbac) for more details.                                 |
 | NetworkPolicy                                        | Optional; restricts ingress/egress traffic. See [NetworkPolicy](#networkpolicy) for more details.                         |
 
+### Container resources
+
+The chart passes `control.resources` to the control container in both Deployment and StatefulSet modes. The defaults request `250m` CPU and `256Mi` memory and set a `4Gi` memory limit. Set `control.resources.limits.cpu` to opt in to a CPU limit.
+
 ### Raft
 
 Enable Raft with a top-level setting:
@@ -292,7 +296,7 @@ If you need TLS, you will also need to setup DNS. In AWS, you can create a Route
 
 ## RBAC
 
-The control plane talks to the Kubernetes API in two distinct ways: it **reads** workloads from every namespace so the dashboard can render them, and it **writes** to a short list of namespaces where you actually want it to manage PgDog deployments.
+By default, the control plane reads workloads from every namespace so the dashboard can render them. Set `control.config.kube.namespaces` to scope workload discovery. Use `control.rbac.writeNamespaces` to grant write access where the control plane manages PgDog deployments.
 
 When `control.rbac.create` is `true` (default), the chart renders:
 
@@ -751,6 +755,7 @@ control:
         environment: production
         "company:team": payments
     kube:
+      namespaces: [pgdog-prod, pgdog-staging]
       refresh_interval_secs: 15
     dns:
       refresh_interval_secs: 30
@@ -765,6 +770,7 @@ control:
 | `rds.tags`                         | Tag key/value map used to select resources before RDS detail and parameter-group requests. All entries must match exactly, including case. Omit or use `{}` to discover all databases. Requires `tag:GetResources` (default `{}`). |
 | `rds.refresh_interval_secs`        | How often to poll AWS RDS for cluster and instance topology (int, default `60`).                                                                                                                                                   |
 | `rds.autodiscovery`                | **Experimental. Do not enable in production yet.** Automatically reconcile Helm-managed PgDog database entries from discovered RDS topology (bool, default `false`).                                                               |
+| `kube.namespaces`                   | Namespaces where Control2 lists and watches PgDog workloads. Omit or set to `[]` to discover workloads in all namespaces (list of strings, default `[]`). Administer permissions through Kubernetes RBAC. |
 | `kube.refresh_interval_secs`       | How often to poll Kubernetes for PgDog workloads. Independent of the `watch` streams, which fire on events (int, default `15`).                                                                                                    |
 | `dns.refresh_interval_secs`        | How often to re-resolve every known RDS hostname (int, default `30`).                                                                                                                                                              |
 | `cloudwatch.refresh_interval_secs` | How often to poll CloudWatch for per-instance metrics (int, default `60`).                                                                                                                                                         |

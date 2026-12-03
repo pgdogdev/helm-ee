@@ -76,6 +76,9 @@ data:
     {{- with $config.kube }}
 
     [kube]
+    {{- if hasKey . "namespaces" }}
+    namespaces = [{{ range $i, $namespace := .namespaces }}{{ if $i }}, {{ end }}{{ $namespace | quote }}{{ end }}]
+    {{- end }}
     {{- with .refresh_interval_secs }}
     refresh_interval_secs = {{ . }}
     {{- end }}

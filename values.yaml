@@ -75,13 +75,13 @@ control:
     # means no write access anywhere — list the release namespace
     # explicitly if you want control to manage workloads alongside itself.
     writeNamespaces: []
+  # Kubernetes resource requests and limits for the control container.
   resources:
     requests:
       memory: "256Mi"
       cpu: "250m"
     limits:
       memory: "4Gi"
-      cpu: "1000m"
   # Extra annotations on the control pods, e.g. karpenter.sh/do-not-disrupt.
   podAnnotations: {}
   # Pod-level securityContext for the control deployment.
@@ -144,6 +144,8 @@ control:
       #   environment: production
       #   "company:team": payments
     kube: {}
+      # Namespaces in which to list and watch PgDog workloads. Empty or omitted means all namespaces.
+      # namespaces: []
       # refresh_interval_secs: 15
     dns: {}
       # refresh_interval_secs: 30

@@ -27,6 +27,7 @@ control:
         "company:team": payments
         "app.kubernetes.io/name": postgres
     kube:
+      namespaces: [pgdog, pgdog-staging]
       refresh_interval_secs: 10
     dns:
       refresh_interval_secs: 20

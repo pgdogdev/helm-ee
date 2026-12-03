@@ -268,13 +268,10 @@ spec:
         ports:
         - containerPort: {{ .Values.control.port }}
           name: http
+        {{- with .Values.control.resources }}
         resources:
-          requests:
-            memory: {{ .Values.control.resources.requests.memory | quote }}
-            cpu: {{ .Values.control.resources.requests.cpu | quote }}
-          limits:
-            memory: {{ .Values.control.resources.limits.memory | quote }}
-            cpu: {{ .Values.control.resources.limits.cpu | quote }}
+          {{- toYaml . | nindent 10 }}
+        {{- end }}
         livenessProbe:
           httpGet:
             path: /healthz
