@@ -177,6 +177,8 @@ control:
       #   name: ""                      # existing Secret in the release namespace
       #   tokensKey: ""                 # comma-separated list -> AUTH_TOKENS; leave tokens unset
       #   cookieSecretKey: ""           # key -> COOKIE_SECRET; leave cookie_secret unset
+      # web_token:
+      #   tokens: ["replace-with-a-random-token"]  # dashboard login tokens
       # iap:
       #   # Configuring IAP requires signed assertions for browser requests
       #   # and takes precedence over GitHub and Google OAuth.

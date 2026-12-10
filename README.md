@@ -32,7 +32,7 @@ The three somewhat complex steps are:
 
 1. Configuring AWS RDS/CloudWatch permissions (IAM)
 2. Setting up an Ingress with TLS termination (nginx, ALB and Gateway API supported)
-3. Configuring OAuth for the control plane dashboard (GitHub and Google auth supported)
+3. Configuring dashboard authentication with web tokens, GitHub or Google OAuth, or Google IAP
 
 ## Chart summary
 
@@ -603,7 +603,19 @@ control:
 
 See [Secrets](#secrets) on how to configure these using a Kube `Secret`.
 
-`control.config.auth` wires up the OAuth-backed login flow for the dashboard. GitHub and Google are supported and can be enabled side by side. Configure at least one provider or IAP (below), or the dashboard will be **accessible by anyone with the URL**:
+Without a browser authentication provider, the dashboard is **accessible by anyone with the URL**. To require a token at dashboard login, set `control.config.auth.web_token.tokens` in your values file.
+
+```yaml
+control:
+  config:
+    auth:
+      web_token:
+        tokens: ["replace-with-a-random-token"]
+```
+
+With token login enabled, users can sign in with any listed token. An empty list blocks new sign-ins. If you configure multiple sign-in methods, the dashboard uses Google IAP first, then web tokens, then OAuth.
+
+For OAuth login, configure GitHub, Google, or both providers together.
 
 ```yaml
 control:

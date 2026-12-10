@@ -54,6 +54,8 @@ control:
       repo_url: https://helm.pgdog.dev
     auth:
       tokens: [token-1, token-2]
+      web_token:
+        tokens: [web-token-1, web-token-2]
       cookie_secret: test-cookie-secret
       redirect_base_url: https://control.example.com
       cookie_secure: true

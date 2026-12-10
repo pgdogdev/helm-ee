@@ -201,6 +201,13 @@ data:
     {{- with $auth.state_max_age_min }}
     state_max_age_min = {{ . }}
     {{- end }}
+    {{- if ne $auth.web_token nil }}
+
+    [auth.web_token]
+    {{- if hasKey $auth.web_token "tokens" }}
+    tokens = [{{ range $i, $token := $auth.web_token.tokens }}{{ if $i }}, {{ end }}{{ $token | quote }}{{ end }}]
+    {{- end }}
+    {{- end }}
     {{- with $auth.github }}
 
     [auth.github]
